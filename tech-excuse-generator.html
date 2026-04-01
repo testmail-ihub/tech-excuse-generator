@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tech Excuse Generator</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 40px; }
+    .container { max-width: 500px; margin: auto; }
+    .excuse { font-size: 1.2em; margin: 20px 0; }
+    .controls { margin-bottom: 20px; }
+    .custom { margin-top: 20px; }
+    .category { margin-bottom: 10px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Tech Excuse Generator</h1>
+    <div class="controls">
+      <label for="category">Filter by category:</label>
+      <select id="category">
+        <option value="all">All</option>
+        <option value="network">Network</option>
+        <option value="hardware">Hardware</option>
+        <option value="software">Software</option>
+      </select>
+      <button id="generate">Generate Excuse</button>
+    </div>
+    <div class="excuse" id="excuse">Click 'Generate Excuse' to get started!</div>
+    <div class="custom">
+      <h3>Add Your Own Excuse</h3>
+      <input type="text" id="newExcuse" placeholder="Type your excuse here">
+      <select id="newCategory">
+        <option value="network">Network</option>
+        <option value="hardware">Hardware</option>
+        <option value="software">Software</option>
+      </select>
+      <button id="addExcuse">Add Excuse</button>
+    </div>
+  </div>
+  <script>
+    const excuses = [
+      { text: "It's a network issue.", category: "network" },
+      { text: "The server is down.", category: "network" },
+      { text: "It's a hardware failure.", category: "hardware" },
+      { text: "The computer crashed.", category: "hardware" },
+      { text: "It's a software bug.", category: "software" },
+      { text: "The update broke everything.", category: "software" }
+    ];
+    let customExcuses = [];
+    document.getElementById('generate').onclick = function() {
+      const category = document.getElementById('category').value;
+      let filtered = excuses.concat(customExcuses);
+      if (category !== 'all') {
+        filtered = filtered.filter(e => e.category === category);
+      }
+      if (filtered.length === 0) {
+        document.getElementById('excuse').textContent = 'No excuses available for this category.';
+        return;
+      }
+      const idx = Math.floor(Math.random() * filtered.length);
+      document.getElementById('excuse').textContent = filtered[idx].text;
+    };
+    document.getElementById('addExcuse').onclick = function() {
+      const text = document.getElementById('newExcuse').value.trim();
+      const category = document.getElementById('newCategory').value;
+      if (text) {
+        customExcuses.push({ text, category });
+        document.getElementById('newExcuse').value = '';
+        alert('Excuse added!');
+      }
+    };
+  </script>
+</body>
+</html>
